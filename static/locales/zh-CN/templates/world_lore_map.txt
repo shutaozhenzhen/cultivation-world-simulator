@@ -4,9 +4,6 @@
 世界背景：
 {world_info}
 
-世界观与历史设定：
-{world_lore}
-
 城市区域信息：
 {city_regions}
 

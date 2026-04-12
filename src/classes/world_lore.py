@@ -31,7 +31,7 @@ class WorldLoreManager:
         self.config_dir = CONFIG.paths.game_configs
         self.logger = get_logger().logger
 
-    async def apply_world_lore(self, lore_text: str) -> None:
+    async def apply_world_lore(self) -> None:
         self.logger.info("[WorldLore] 正在根据世界观与历史重塑世界...")
 
         world_info = str(self.world.static_info) if self.world else ""
@@ -41,7 +41,6 @@ class WorldLoreManager:
                 template_name="world_lore_map.txt",
                 infos={
                     "world_info": world_info,
-                    "world_lore": lore_text,
                     "city_regions": self._read_csv("city_region.csv"),
                     "normal_regions": self._read_csv("normal_region.csv"),
                     "cultivate_regions": self._read_csv("cultivate_region.csv"),
@@ -53,7 +52,6 @@ class WorldLoreManager:
                 template_name="world_lore_sect.txt",
                 infos={
                     "world_info": world_info,
-                    "world_lore": lore_text,
                     "sects": self._read_csv("sect.csv"),
                     "sect_regions": self._read_csv("sect_region.csv"),
                 },
@@ -64,7 +62,6 @@ class WorldLoreManager:
                 template_name="world_lore_item.txt",
                 infos={
                     "world_info": world_info,
-                    "world_lore": lore_text,
                     "techniques": self._read_csv("technique.csv"),
                     "weapons": self._read_csv("weapon.csv"),
                     "auxiliarys": self._read_csv("auxiliary.csv"),

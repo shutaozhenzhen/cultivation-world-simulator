@@ -3,9 +3,6 @@
 世界背景:
 {world_info}
 
-歴史本文:
-{world_lore}
-
 功法情報:
 {techniques}
 

@@ -4,9 +4,6 @@ Based on the world background and this history, you need to modify the informati
 World Background:
 {world_info}
 
-History Text:
-{world_lore}
-
 City Region Information:
 {city_regions}
 

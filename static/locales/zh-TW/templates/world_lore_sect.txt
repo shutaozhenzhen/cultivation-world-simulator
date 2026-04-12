@@ -9,9 +9,6 @@
 世界背景：
 {world_info}
 
-世界觀與歷史設定：
-{world_lore}
-
 宗門資訊：
 {sects}
 

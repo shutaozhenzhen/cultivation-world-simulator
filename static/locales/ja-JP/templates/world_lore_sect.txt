@@ -8,9 +8,6 @@
 世界背景:
 {world_info}
 
-世界観と歴史:
-{world_lore}
-
 宗門情報:
 {sects}
 

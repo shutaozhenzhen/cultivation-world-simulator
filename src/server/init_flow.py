@@ -41,7 +41,7 @@ async def _apply_world_lore_if_needed(
     print(f"Reshaping world based on worldview and history: {world_lore[:50]}...")
     try:
         world_lore_mgr = world_lore_manager_cls(world)
-        await world_lore_mgr.apply_world_lore(world_lore)
+        await world_lore_mgr.apply_world_lore()
         world.world_lore_snapshot = build_world_lore_snapshot(world)
         print("World lore applied")
     except Exception as exc:

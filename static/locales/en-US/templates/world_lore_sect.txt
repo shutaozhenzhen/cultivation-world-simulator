@@ -9,9 +9,6 @@ Specifically:
 World Background:
 {world_info}
 
-Worldview and History:
-{world_lore}
-
 Sect Information:
 {sects}
 
