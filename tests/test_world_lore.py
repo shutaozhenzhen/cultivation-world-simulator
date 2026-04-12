@@ -88,11 +88,11 @@ def test_world_lore_manager_updates_indexes(base_world):
          patch("src.classes.world_lore.ItemRegistry.get", return_value=weapon), \
          patch.dict(weapon_module.weapons_by_name, {"旧灵剑": weapon}, clear=True):
         manager._apply_sect_lore_changes({"sects_change": {"1": {"name": "新宗门", "desc": "新描述"}}})
-        manager._apply_item_lore_changes(
-            {
-                "techniques_change": {"1": {"name": "新功法", "desc": "新功法描述"}},
-                "weapons_change": {"101": {"name": "新灵剑", "desc": "新武器描述"}},
-            }
+        manager._apply_technique_lore_changes(
+            {"techniques_change": {"1": {"name": "新功法", "desc": "新功法描述"}}}
+        )
+        manager._apply_weapon_lore_changes(
+            {"weapons_change": {"101": {"name": "新灵剑", "desc": "新武器描述"}}}
         )
 
         assert sect.name == "新宗门"
@@ -138,6 +138,9 @@ def test_world_lore_syncs_sect_region_metadata():
 @pytest.mark.asyncio
 async def test_apply_world_lore_uses_world_lore_tasks(base_world):
     manager = WorldLoreManager(base_world)
+    
+    # 设置 world_lore 以确保 static_info 不为空
+    base_world.set_world_lore("强调门规与正邪格局的世界观")
 
     async def fake_call(**kwargs):
         task_name = kwargs["task_name"]
@@ -145,17 +148,21 @@ async def test_apply_world_lore_uses_world_lore_tasks(base_world):
             return {"city_regions_change": {}, "normal_regions_change": {}, "cultivate_regions_change": {}}
         if task_name == "world_lore_sect":
             return {"sects_change": {}, "sect_regions_change": {}}
-        if task_name == "world_lore_item":
-            return {"techniques_change": {}, "weapons_change": {}, "auxiliarys_change": {}}
+        if task_name == "world_lore_technique":
+            return {"techniques_change": {}}
+        if task_name == "world_lore_weapon":
+            return {"weapons_change": {}}
+        if task_name == "world_lore_auxiliary":
+            return {"auxiliarys_change": {}}
         raise AssertionError(f"unexpected task: {task_name}")
 
     with patch("src.classes.world_lore.call_llm_with_task_name", new_callable=AsyncMock) as mock_llm:
         mock_llm.side_effect = fake_call
         with patch.object(WorldLoreManager, "apply_world_lore", new=_real_apply_world_lore):
-            await manager.apply_world_lore("强调门规与正邪格局的世界观")
-
+            await manager.apply_world_lore()
     called_task_names = [call.kwargs["task_name"] for call in mock_llm.await_args_list]
-    assert called_task_names == ["world_lore_map", "world_lore_sect", "world_lore_item"]
+    print(f"called_task_names: {called_task_names}")
+    assert called_task_names == ["world_lore_map", "world_lore_sect", "world_lore_technique", "world_lore_weapon", "world_lore_auxiliary"]
 
 
 def test_save_load_preserves_world_lore(base_world, tmp_path):

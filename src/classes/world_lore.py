@@ -58,15 +58,31 @@ class WorldLoreManager:
                 handler=self._apply_sect_lore_changes,
             ),
             self._create_task(
-                task_suffix="item",
-                template_name="world_lore_item.txt",
+                task_suffix="technique",
+                template_name="world_lore_technique.txt",
                 infos={
                     "world_info": world_info,
                     "techniques": self._read_csv("technique.csv"),
+                },
+                handler=self._apply_technique_lore_changes,
+            ),
+            self._create_task(
+                task_suffix="weapon",
+                template_name="world_lore_weapon.txt",
+                infos={
+                    "world_info": world_info,
                     "weapons": self._read_csv("weapon.csv"),
+                },
+                handler=self._apply_weapon_lore_changes,
+            ),
+            self._create_task(
+                task_suffix="auxiliary",
+                template_name="world_lore_auxiliary.txt",
+                infos={
+                    "world_info": world_info,
                     "auxiliarys": self._read_csv("auxiliary.csv"),
                 },
-                handler=self._apply_item_lore_changes,
+                handler=self._apply_auxiliary_lore_changes,
             ),
         ]
         await asyncio.gather(*tasks)
@@ -142,9 +158,13 @@ class WorldLoreManager:
         if self.world is not None:
             sync_world_sect_metadata(self.world)
 
-    def _apply_item_lore_changes(self, result: dict[str, Any]) -> None:
+    def _apply_technique_lore_changes(self, result: dict[str, Any]) -> None:
         self._update_techniques(result.get("techniques_change", {}))
+
+    def _apply_weapon_lore_changes(self, result: dict[str, Any]) -> None:
         self._update_items(result.get("weapons_change", {}), weapons_by_name, "装备")
+
+    def _apply_auxiliary_lore_changes(self, result: dict[str, Any]) -> None:
         self._update_items(result.get("auxiliarys_change", {}), None, "辅助装备")
 
     def _update_regions(self, changes: dict[str, Any]) -> None:
